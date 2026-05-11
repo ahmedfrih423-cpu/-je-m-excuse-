@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعتذار🙌✍🏻</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital@1&family=Cairo:wght@300;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7e2 100%);
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+        }
+
+        .heart-fall {
+            position: absolute;
+            top: -10%;
+            font-size: 20px;
+            color: #ff4d6d;
+            user-select: none;
+            animation: fall linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            text-align: center;
+            border: 2px solid #fbcfe8;
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .card h1 {
+            font-family: 'Amiri', serif;
+            color: #c026d3;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #4b5563;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yes-btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff85a1);
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #f3f4f6;
+            color: #9ca3af;
+            position: relative;
+        }
+
+        .success-content {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .rose {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <span class="rose">🌹</span>
+        <h1>اعتذار من القلب</h1>
+        <p>لم أجد كلمات تصف أسفي، لكنني جئتُ طالباً حنانكِ.. <br> <strong>هل تسامحيني؟</strong></p>
+        
+        <div class="buttons-container">
+            <button class="btn" id="yes-btn" onclick="sayYes()">سامحتك</button>
+            <button class="btn" id="no-btn" onmouseover="moveNoButton()">لم أسامحك</button>
+        </div>
+    </div>
+
+    <div class="card success-content" id="success-card">
+        <span class="rose">🌸</span>
+        <h1>شكرا لك يا أميرة</h1>
+        <p>وعهدٌ عليّ ألا أغلي دموعكِ أبداً، <br> فالدنيا لا تبتسم لي إلا برضاكِ.</p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function moveNoButton() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // دالة واحدة فقط لضمان عمل الإرسال 
+        function sayYes() {
+            // رابط Formspree الخاص بك 
+            const formAction = "https://formspree.io/f/mjgljqwy"; 
+
+            fetch(formAction, {
+                method: 'POST',
+                body: JSON.stringify({ message: "لقد سامحتك! ✨🌹" }),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            document.getElementById('main-card').style.display = 'none';
+            document.getElementById('success-card').style.display = 'block';
+            document.body.style.background = "linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)";
+        }
+    </script>
+</body>
+</html>
